@@ -1,0 +1,78 @@
+[build-system]
+requires = ["setuptools>=64.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "craftax64"
+version = "0.1.0"
+authors = [
+  { name="Timo Klein", email="timo.klein@univie.ac.at" },
+]
+description = "Craftax RL environment patched for jax_enable_x64 compatibility"
+readme = "README.md"
+requires-python = ">=3.9"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "jax",
+    "flax",
+    "numpy",
+    "pygame",
+    "gymnax",
+    "matplotlib",
+    "imageio",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff",
+    "pre-commit",
+]
+
+#----------------------------
+# RUFF
+#----------------------------
+
+[tool.ruff]
+# See https://beta.ruff.rs/docs/rules/
+lint.select = ["E", "F", "B", "UP", "C90", "RUF"]
+# B028: Ignore explicit stacklevel`
+# RUF013: Too many false positives (implicit optional)
+lint.ignore = ["B028", "RUF013", "F722", "F821"]
+
+# Allow unused variables when underscore-prefixed.
+lint.dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+
+lint.mccabe.max-complexity = 15
+
+# Exclude a variety of commonly ignored directories.
+exclude = [
+    "*.egg-info",
+    "__pycache__",
+    ".eggs",
+    ".git",
+    ".venv",
+    "build/",
+    ".ruff_cache",
+    ".mypy_cache",
+]
+
+line-length = 127
+
+#----------------------------
+# DEV
+#----------------------------
+
+[project.scripts]
+play_craftax = "craftax.craftax.play_craftax:entry_point"
+play_craftax_classic = "craftax.craftax_classic.play_craftax_classic:entry_point"
+
+[project.urls]
+Issues = "https://github.com/timoklein/Craftax64/issues"
+Upstream = "https://github.com/MichaelTMatthews/Craftax"
+
+[tool.setuptools.packages.find]
+include=["craftax*"]
